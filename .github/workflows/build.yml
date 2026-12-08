@@ -1,0 +1,197 @@
+name: build
+
+# Builds DeskClock (WinUI 3, native ARM64) and its installer, then installs it on a real ARM64 Windows machine,
+# runs the app's self-test, takes pictures of the clocks on a test wallpaper and uninstalls again.
+# Results go to the ci-results branch; tagged builds (v*) become a GitHub release.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: App (WinUI 3, ARM64)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out, dist | Out-Null
+          dotnet publish src/DeskClock.csproj -c Release -r win-arm64 -p:Platform=ARM64 -o out/app 2>&1 | Tee-Object -FilePath out/build.txt
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem out/app -Recurse -File -Filter *.pdb | Remove-Item
+          Get-ChildItem out/app -Recurse -File | Sort-Object Length -Descending |
+            Select-Object @{n='KB';e={[math]::Round($_.Length/1KB)}}, @{n='File';e={$_.FullName.Substring((Resolve-Path out/app).Path.Length)}} |
+            Format-Table -AutoSize | Out-String -Width 400 | Set-Content out/files.txt
+
+      - name: Installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          & $iscc installer.iss 2>&1 | Tee-Object -FilePath out/installer.txt
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem dist | ForEach-Object { "{0,-28} {1,8:N1} MB" -f $_.Name, ($_.Length / 1MB) } | Tee-Object -FilePath out/sizes.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: dist/*.exe
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-info
+          path: out/*.txt
+
+  smoke:
+    needs: build
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+          path: dist
+
+      - name: Install, self-test, pictures, uninstall
+        shell: pwsh
+        run: |
+          $r = Join-Path $pwd 'results'
+          New-Item -ItemType Directory -Force $r | Out-Null
+          $log = Join-Path $r 'smoke.txt'
+          function Say($t) { $t | Tee-Object -FilePath $log -Append }
+          function Mem($p) { try { $p.Refresh(); "{0:N1} MB private, {1:N1} MB working set" -f ($p.PrivateMemorySize64 / 1MB), ($p.WorkingSet64 / 1MB) } catch { 'not running' } }
+          Say "Windows $([Environment]::OSVersion.Version) on $env:PROCESSOR_ARCHITECTURE"
+
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          Say "screen: $($b.Width) x $($b.Height)"
+
+          # a test wallpaper with dark, bright and light areas, so see-through parts and frosted glass show up in the pictures
+          $wp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($wp)
+          $g.SmoothingMode = 'AntiAlias'
+          $g.Clear([System.Drawing.Color]::FromArgb(28, 37, 64))
+          function Blob($red, $green, $blue, $x, $y, $d) {
+            $br = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($red, $green, $blue))
+            $g.FillEllipse($br, [float]($x * $b.Width), [float]($y * $b.Height), [float]($d * $b.Width), [float]($d * $b.Width))
+            $br.Dispose()
+          }
+          Blob 47 63 115 -0.15 0.20 0.60
+          Blob 184 86 47 0.55 -0.15 0.35
+          Blob 63 111 176 0.80 0.30 0.25
+          Blob 222 229 234 0.30 0.62 0.40
+          $g.Dispose()
+          $wall = Join-Path $env:TEMP 'deskclock-wall.bmp'
+          $wp.Save($wall, [System.Drawing.Imaging.ImageFormat]::Bmp)
+          $wp.Dispose()
+          Add-Type -Namespace Native -Name Wall -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int SystemParametersInfo(int action, int param, string value, int flags);'
+          [Native.Wall]::SystemParametersInfo(20, 0, $wall, 3) | Out-Null
+          Start-Sleep 3
+
+          function Shot($name) {
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $gg = [System.Drawing.Graphics]::FromImage($bmp)
+            $gg.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save((Join-Path $r "$name.png"))
+            $gg.Dispose(); $bmp.Dispose()
+          }
+
+          $inst = Get-Item dist/DeskClock-ARM64.exe
+          Say ("installer: {0:N1} MB" -f ($inst.Length / 1MB))
+          $p = Start-Process $inst.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -PassThru -Wait
+          Say "install exit code: $($p.ExitCode)"
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\DeskClock'
+          $exe = Join-Path $dir 'DeskClock.exe'
+          if (!(Test-Path $exe)) { Say 'FAIL: DeskClock was not installed'; exit 1 }
+          Say ("installed size: {0:N1} MB" -f ((Get-ChildItem $dir -Recurse -File | Measure-Object Length -Sum).Sum / 1MB))
+
+          # 1. self-test: all four clocks and Settings come up without errors, as native ARM64
+          $p = Start-Process $exe -ArgumentList '--selftest', (Join-Path $r 'selftest.txt') -PassThru
+          if (!$p.WaitForExit(120000)) { $p.Kill(); Say 'FAIL: self-test hung' }
+          $selftest = $p.ExitCode
+          Say "self-test exit code: $selftest"
+          Get-Content (Join-Path $r 'selftest.txt') -ErrorAction SilentlyContinue | ForEach-Object { Say "  $_" }
+          if (-not (Select-String -Path (Join-Path $r 'selftest.txt') -Pattern 'arch Arm64' -Quiet)) { Say 'FAIL: not running as native ARM64'; $selftest = 9 }
+
+          # 2. pictures: the four clocks as they first appear, then with the other choices, then Settings
+          $p = Start-Process $exe -ArgumentList '--demo' -PassThru
+          Start-Sleep 9
+          Shot 'demo'
+          Say "four clocks running: $(Mem $p)"
+          if (!$p.HasExited) { $p.Kill() }
+          Start-Sleep 1
+          $p = Start-Process $exe -ArgumentList '--demo', '--alt' -PassThru
+          Start-Sleep 9
+          Shot 'demo-alt'
+          if (!$p.HasExited) { $p.Kill() }
+          Start-Sleep 1
+          $p = Start-Process $exe -ArgumentList '--demo', '--settings' -PassThru
+          Start-Sleep 9
+          Shot 'settings'
+          if (!$p.HasExited) { $p.Kill() }
+          Start-Sleep 1
+
+          Copy-Item (Join-Path $env:APPDATA 'DeskClock\log.txt') $r -ErrorAction SilentlyContinue
+
+          # 3. uninstall
+          $un = Join-Path $dir 'unins000.exe'
+          $p = Start-Process $un -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -PassThru -Wait
+          Start-Sleep 8
+          Say "uninstall exit code: $($p.ExitCode); program removed: $(!(Test-Path $exe)); processes left: $(@(Get-Process -Name 'DeskClock*' -ErrorAction SilentlyContinue).Count)"
+          if ($selftest -ne 0) { exit 1 }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: results
+
+  results:
+    needs: [build, smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: r
+      - name: Publish results to the ci-results branch
+        run: |
+          mkdir -p r
+          cd r
+          echo "run ${{ github.run_id }} for ${{ github.sha }} (${{ github.ref_name }}): build ${{ needs.build.result }}, smoke ${{ needs.smoke.result }}" > RUN.txt
+          git init -q -b ci-results
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "results of run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-results
+
+  release:
+    needs: [build, smoke]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: DeskClock ${{ github.ref_name }}
+          make_latest: true
+          files: dist/*.exe
+          body: |
+            Download **DeskClock-ARM64.exe** and run it (for Surface Laptop and other Snapdragon PCs).
+
+            Windows may say "Windows protected your PC" because the file isn't signed: click **More info**, then **Run anyway**. No administrator rights are needed. Running a newer installer updates the app and keeps your settings.
