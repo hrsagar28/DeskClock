@@ -71,6 +71,7 @@ jobs:
           $log = Join-Path $r 'smoke.txt'
           function Say($t) { $t | Tee-Object -FilePath $log -Append }
           function Mem($p) { try { $p.Refresh(); "{0:N1} MB private, {1:N1} MB working set" -f ($p.PrivateMemorySize64 / 1MB), ($p.WorkingSet64 / 1MB) } catch { 'not running' } }
+          trap { Say "ERROR: $_"; Say $_.ScriptStackTrace; exit 1 }
           Say "Windows $([Environment]::OSVersion.Version) on $env:PROCESSOR_ARCHITECTURE"
 
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -82,7 +83,7 @@ jobs:
           $g = [System.Drawing.Graphics]::FromImage($wp)
           $g.SmoothingMode = 'AntiAlias'
           $g.Clear([System.Drawing.Color]::FromArgb(28, 37, 64))
-          function Blob($red, $green, $blue, $x, $y, $d) {
+          function Blob([int]$red, [int]$green, [int]$blue, [double]$x, [double]$y, [double]$d) {
             $br = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb($red, $green, $blue))
             $g.FillEllipse($br, [float]($x * $b.Width), [float]($y * $b.Height), [float]($d * $b.Width), [float]($d * $b.Width))
             $br.Dispose()
