@@ -1,0 +1,345 @@
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.1
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Program Files (x86)\Inno Setup 6\ISPPBuiltins.iss
+Parsing [Setup] section, line 3
+Parsing [Setup] section, line 4
+Parsing [Setup] section, line 5
+Parsing [Setup] section, line 6
+Parsing [Setup] section, line 7
+Parsing [Setup] section, line 8
+Parsing [Setup] section, line 9
+Parsing [Setup] section, line 10
+Parsing [Setup] section, line 11
+Parsing [Setup] section, line 12
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 14
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+   Messages in script file
+Reading [Code] section
+Parsing [Icons] section, line 28
+Parsing [Registry] section, line 38
+Parsing [Run] section, line 31
+Parsing [UninstallRun] section, line 34
+Parsing [Files] section, line 25
+Compiling [Code] section
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: D:\a\DeskClock\DeskClock\out\app\app.ico
+   Compressing: D:\a\DeskClock\DeskClock\out\app\clretwrc.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\clrgc.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\clrgcexp.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\clrjit.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\coreclr.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\CoreMessagingXP.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\createdump.exe
+   Compressing: D:\a\DeskClock\DeskClock\out\app\dcompi.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\DeskClock.deps.json
+   Compressing: D:\a\DeskClock\DeskClock\out\app\DeskClock.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\DeskClock.exe
+   Compressing: D:\a\DeskClock\DeskClock\out\app\DeskClock.pri
+   Compressing: D:\a\DeskClock\DeskClock\out\app\DeskClock.runtimeconfig.json
+   Compressing: D:\a\DeskClock\DeskClock\out\app\dwmcorei.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\DwmSceneI.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\DWriteCore.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hostfxr.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hostpolicy.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\marshal.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.DiaSymReader.Native.arm64.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.DirectManipulation.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Foundation.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Graphics.Display.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Graphics.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.InputStateManager.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.InteractiveExperiences.Projection.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Internal.FrameworkUdk.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Security.Authentication.OAuth.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Composition.OSSupport.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Designer.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Input.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.pri
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Text.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Windowing.Core.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Windowing.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Xaml.Controls.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Xaml.Controls.pri
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.ui.xaml.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Xaml.Internal.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Xaml.Phone.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.ui.xaml.resources.19h1.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.ui.xaml.resources.common.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Xaml.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Web.WebView2.Core.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Win32.Registry.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.ApplicationModel.Background.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.ApplicationModel.DynamicDependency.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.ApplicationModel.Resources.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.ApplicationModel.Resources.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.ApplicationModel.WindowsAppRuntime.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.AppLifecycle.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.AppNotifications.Builder.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.AppNotifications.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.BadgeNotifications.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.Foundation.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.Globalization.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.Management.Deployment.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.Media.Capture.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.PushNotifications.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.SDK.NET.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.Security.AccessControl.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.Storage.Pickers.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.Storage.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.System.Power.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.Windows.System.winmd
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.WindowsAppRuntime.Bootstrap.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.WindowsAppRuntime.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.WindowsAppRuntime.pri
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.WinUI.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\MRM.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mscordaccore.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mscordaccore_arm64_arm64_10.0.1526.53008.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mscordbi.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mscorrc.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\msquic.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\PushNotificationsLongRunningTask.ProxyStub.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\RestartAgent.exe
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Collections.Concurrent.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Collections.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Collections.Immutable.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.ComponentModel.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Diagnostics.DiagnosticSource.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Diagnostics.StackTrace.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.IO.Compression.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.IO.Compression.Native.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.IO.MemoryMappedFiles.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Linq.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Linq.Expressions.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Memory.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Numerics.Vectors.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.ObjectModel.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Private.CoreLib.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Private.Uri.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Reflection.Metadata.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Runtime.CompilerServices.Unsafe.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Runtime.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Runtime.InteropServices.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Security.AccessControl.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Security.Cryptography.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Threading.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\System.Threading.Thread.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\WebView2Loader.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\WinRT.Runtime.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\WinUIEdit.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\wuceffectsi.dll
+   Compressing: D:\a\DeskClock\DeskClock\out\app\af-ZA\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\af-ZA\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\am-ET\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\am-ET\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ar-SA\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ar-SA\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\as-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\as-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\az-Latn-AZ\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\az-Latn-AZ\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\bg-BG\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\bg-BG\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\bn-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\bn-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\bs-Latn-BA\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\bs-Latn-BA\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ca-ES\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ca-ES\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ca-Es-VALENCIA\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ca-Es-VALENCIA\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\cs-CZ\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\cs-CZ\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\cy-GB\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\cy-GB\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\da-DK\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\da-DK\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\de-DE\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\de-DE\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\el-GR\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\el-GR\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\en-GB\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\en-GB\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\en-us\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\en-us\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\es-ES\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\es-ES\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\es-MX\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\es-MX\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\et-EE\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\et-EE\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\eu-ES\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\eu-ES\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fa-IR\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fa-IR\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fi-FI\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fi-FI\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fil-PH\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fil-PH\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fr-CA\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fr-CA\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fr-FR\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\fr-FR\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ga-IE\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ga-IE\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\gd-gb\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\gd-gb\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\gl-ES\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\gl-ES\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\gu-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\gu-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\he-IL\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\he-IL\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hi-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hi-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hr-HR\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hr-HR\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hu-HU\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hu-HU\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hy-AM\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\hy-AM\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\id-ID\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\id-ID\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\is-IS\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\is-IS\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\it-IT\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\it-IT\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ja-JP\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ja-JP\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ka-GE\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ka-GE\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\kk-KZ\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\kk-KZ\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\km-KH\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\km-KH\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\kn-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\kn-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ko-KR\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ko-KR\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\kok-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\kok-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\lb-LU\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\lb-LU\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\lo-LA\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\lo-LA\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\lt-LT\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\lt-LT\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\lv-LV\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\lv-LV\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mi-NZ\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mi-NZ\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Xaml\Assets\map.html
+   Compressing: D:\a\DeskClock\DeskClock\out\app\Microsoft.UI.Xaml\Assets\NoiseAsset_256x256_PNG.png
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mk-MK\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mk-MK\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ml-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ml-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mr-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mr-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ms-MY\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ms-MY\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mt-MT\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\mt-MT\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\nb-NO\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\nb-NO\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ne-NP\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ne-NP\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\nl-NL\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\nl-NL\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\nn-NO\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\nn-NO\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\or-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\or-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\pa-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\pa-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\pl-PL\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\pl-PL\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\pt-BR\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\pt-BR\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\pt-PT\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\pt-PT\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\quz-PE\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\quz-PE\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ro-RO\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ro-RO\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ru-RU\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ru-RU\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sk-SK\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sk-SK\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sl-SI\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sl-SI\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sq-AL\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sq-AL\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sr-Cyrl-BA\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sr-Cyrl-BA\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sr-Cyrl-RS\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sr-Cyrl-RS\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sr-Latn-RS\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sr-Latn-RS\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sv-SE\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\sv-SE\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ta-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ta-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\te-IN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\te-IN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\th-TH\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\th-TH\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\tr-TR\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\tr-TR\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\tt-RU\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\tt-RU\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ug-CN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ug-CN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\uk-UA\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\uk-UA\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ur-PK\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\ur-PK\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\uz-Latn-UZ\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\uz-Latn-UZ\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\vi-VN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\vi-VN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\zh-CN\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\zh-CN\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\zh-TW\Microsoft.ui.xaml.dll.mui
+   Compressing: D:\a\DeskClock\DeskClock\out\app\zh-TW\Microsoft.UI.Xaml.Phone.dll.mui
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+
+Successful compile (25.547 sec). Resulting Setup program filename is:
+D:\a\DeskClock\DeskClock\dist\DeskClock-ARM64.exe

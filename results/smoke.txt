@@ -1,0 +1,17 @@
+Windows 10.0.26200.0 on ARM64
+screen: 1024 x 768
+installer: 24.2 MB
+install exit code: 0
+installed size: 105.8 MB
+self-test exit code: 0
+  arch Arm64
+  glass supported True
+  A shown 260x153 at 64,259
+  B shown 314x193 at 668,48
+  C shown 314x358 at 668,302
+  D shown 391x133 at 64,537
+  settings opened
+  errors 0
+  ok
+four clocks running: 34.2 MB private, 98.1 MB working set
+uninstall exit code: 0; program removed: True; processes left: 0

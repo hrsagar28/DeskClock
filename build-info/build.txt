@@ -1,0 +1,6 @@
+  Determining projects to restore...
+  Restored D:\a\DeskClock\DeskClock\src\DeskClock.csproj (in 35.04 sec).
+  DeskClock -> D:\a\DeskClock\DeskClock\src\bin\ARM64\Release\net10.0-windows10.0.22621.0\win-arm64\DeskClock.dll
+  Optimizing assemblies for size may change the behavior of the app. Be sure to test after publishing. See: https://aka.ms/dotnet-illink
+  Optimizing assemblies for size. This process might take a while.
+  DeskClock -> D:\a\DeskClock\DeskClock\out\app\

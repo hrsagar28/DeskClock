@@ -1,0 +1,9 @@
+arch Arm64
+glass supported True
+A shown 260x153 at 64,259
+B shown 314x193 at 668,48
+C shown 314x358 at 668,302
+D shown 391x133 at 64,537
+settings opened
+errors 0
+ok
