@@ -46,13 +46,10 @@ namespace DeskClock
             AppWindow.SetPresenter(p);
             AppWindow.IsShownInSwitchers = false;
 
-            // no rounded corners, outline or shadow from Windows: the clock draws its own shape
-            int square = 1, noOutline = unchecked((int)0xFFFFFFFE);
-            W32.DwmSetWindowAttribute(hwnd, 33, ref square, 4);
-            W32.DwmSetWindowAttribute(hwnd, 34, ref noOutline, 4);
-
+            // no frame, outline, rounded corners or shadow from Windows: the clock draws its own shape
             hook = Hook;
             W32.SetWindowSubclass(hwnd, hook, (UIntPtr)1, UIntPtr.Zero);
+            W32.StripFrame(hwnd);
             SystemBackdrop = new ClearBackdrop();
             W32.MakeSeeThrough(hwnd);
 
@@ -102,6 +99,9 @@ namespace DeskClock
                 shownOnce = true;
                 Activate();   // the first showing has to go through WinUI so the content loads
                 W32.AddExStyle(hwnd, W32.WS_EX_TOOLWINDOW | W32.WS_EX_NOACTIVATE);
+                W32.StripFrame(hwnd);   // again, in case showing the window put any of its frame back
+                lastW = 0;
+                Fit();
             }
             else AppWindow.Show(false);
             Tick(app.Now);
@@ -247,6 +247,9 @@ namespace DeskClock
                             W32.FillRect(wp, ref r, blackBrush);
                             return new IntPtr(1);
                         }
+                        break;
+                    case W32.WM_NCCALCSIZE:
+                        if (wp != IntPtr.Zero) return IntPtr.Zero;   // the whole window is the clock: no border area at all
                         break;
                     case W32.WM_DWMCOMPOSITIONCHANGED:
                         W32.MakeSeeThrough(h);

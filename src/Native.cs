@@ -47,7 +47,7 @@ namespace DeskClock
         public const long WS_EX_TOOLWINDOW = 0x80, WS_EX_NOACTIVATE = 0x08000000;
         public const uint SWP_NOSIZE = 0x1, SWP_NOMOVE = 0x2, SWP_NOZORDER = 0x4, SWP_NOACTIVATE = 0x10, SWP_NOOWNERZORDER = 0x200, SWP_NOSENDCHANGING = 0x400;
         public static readonly IntPtr HWND_BOTTOM = new IntPtr(1), HWND_TOPMOST = new IntPtr(-1), HWND_NOTOPMOST = new IntPtr(-2);
-        public const uint WM_ERASEBKGND = 0x14, WM_MOUSEACTIVATE = 0x21, WM_WINDOWPOSCHANGING = 0x46, WM_COMMAND = 0x111,
+        public const uint WM_ERASEBKGND = 0x14, WM_MOUSEACTIVATE = 0x21, WM_NCCALCSIZE = 0x83, WM_WINDOWPOSCHANGING = 0x46, WM_COMMAND = 0x111,
             WM_LBUTTONUP = 0x202, WM_RBUTTONUP = 0x205, WM_CONTEXTMENU = 0x7B, WM_DWMCOMPOSITIONCHANGED = 0x31E, WM_NULL = 0, WM_APP = 0x8000;
         public const uint MF_STRING = 0x0, MF_GRAYED = 0x1, MF_CHECKED = 0x8, MF_SEPARATOR = 0x800;
         public const uint TPM_RIGHTBUTTON = 0x2, TPM_RETURNCMD = 0x100, TPM_NONOTIFY = 0x80;
@@ -114,6 +114,24 @@ namespace DeskClock
             var sb = new StringBuilder(128);
             GetClassName(hwnd, sb, sb.Capacity);
             return sb.ToString();
+        }
+
+        /// <summary>Removes every kind of frame Windows gives a window (title bar, border, outline), leaving only what the app draws.</summary>
+        public static void StripFrame(IntPtr hwnd)
+        {
+            const long WS_POPUP = 0x80000000L, WS_CAPTION = 0x00C00000L, WS_THICKFRAME = 0x00040000L, WS_SYSMENU = 0x00080000L, WS_MINIMIZEBOX = 0x00020000L, WS_MAXIMIZEBOX = 0x00010000L;
+            const long WS_EX_DLGMODALFRAME = 0x1L, WS_EX_WINDOWEDGE = 0x100L, WS_EX_CLIENTEDGE = 0x200L, WS_EX_STATICEDGE = 0x20000L;
+            long style = GetWindowLongPtr(hwnd, GWL_STYLE).ToInt64() & 0xFFFFFFFFL;
+            long want = (style & ~(WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX)) | WS_POPUP;
+            long ex = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64() & 0xFFFFFFFFL;
+            long wantEx = ex & ~(WS_EX_DLGMODALFRAME | WS_EX_WINDOWEDGE | WS_EX_CLIENTEDGE | WS_EX_STATICEDGE);
+            if (want != style) SetWindowLongPtr(hwnd, GWL_STYLE, new IntPtr(want));
+            if (wantEx != ex) SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(wantEx));
+            int square = 1, noOutline = unchecked((int)0xFFFFFFFE), off = 2;
+            DwmSetWindowAttribute(hwnd, 33 /* corners: square */, ref square, 4);
+            DwmSetWindowAttribute(hwnd, 34 /* outline colour: none */, ref noOutline, 4);
+            DwmSetWindowAttribute(hwnd, 2 /* frame drawing: off */, ref off, 4);
+            SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER | 0x20 /* frame changed */);
         }
 
         public static void AddExStyle(IntPtr hwnd, long bits)
