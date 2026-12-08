@@ -127,10 +127,9 @@ namespace DeskClock
             long wantEx = ex & ~(WS_EX_DLGMODALFRAME | WS_EX_WINDOWEDGE | WS_EX_CLIENTEDGE | WS_EX_STATICEDGE);
             if (want != style) SetWindowLongPtr(hwnd, GWL_STYLE, new IntPtr(want));
             if (wantEx != ex) SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(wantEx));
-            int square = 1, noOutline = unchecked((int)0xFFFFFFFE), off = 2;
+            int square = 1, noOutline = unchecked((int)0xFFFFFFFE);
             DwmSetWindowAttribute(hwnd, 33 /* corners: square */, ref square, 4);
             DwmSetWindowAttribute(hwnd, 34 /* outline colour: none */, ref noOutline, 4);
-            DwmSetWindowAttribute(hwnd, 2 /* frame drawing: off */, ref off, 4);
             SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER | 0x20 /* frame changed */);
         }
 
